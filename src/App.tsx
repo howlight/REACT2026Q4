@@ -40,6 +40,7 @@ export function App() {
           prev && prev.id === target.id
             ? {
                 ...prev,
+                id: String(geo.id),
                 name: geo.name,
                 latitude: geo.latitude,
                 longitude: geo.longitude,

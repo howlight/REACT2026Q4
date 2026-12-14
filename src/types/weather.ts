@@ -14,6 +14,7 @@ export interface SavedLocation {
 }
 
 export interface GeocodingResult {
+  id: number;
   name: string;
   latitude: number;
   longitude: number;

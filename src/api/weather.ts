@@ -10,6 +10,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function isGeocodingResult(value: unknown): value is GeocodingResult {
   return (
     isRecord(value) &&
+    typeof value.id === 'number' &&
     typeof value.name === 'string' &&
     typeof value.latitude === 'number' &&
     typeof value.longitude === 'number' &&
@@ -40,6 +41,7 @@ export async function geocode(city: string, signal?: AbortSignal): Promise<Geoco
   }
 
   return {
+    id: first.id,
     name: first.name,
     latitude: first.latitude,
     longitude: first.longitude,
