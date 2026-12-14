@@ -2,11 +2,11 @@ import type { SavedLocation } from '../../types/weather';
 import { formatTemp } from '../../utils/format';
 import styles from './SavedLocationItem.module.css';
 
-interface Props {
+type Props = {
   location: SavedLocation;
   onRefetch: (id: string) => void;
   onRemove: (id: string) => void;
-}
+};
 
 export function SavedLocationItem({ location, onRefetch, onRemove }: Props) {
   return (

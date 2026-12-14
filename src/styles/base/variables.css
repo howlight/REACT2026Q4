@@ -16,6 +16,8 @@
   --accent-refetch-bg: #eff6ff;
   --accent-remove: #f8717a;
   --accent-remove-bg: #fef2f2;
+  --accent-error: #dc2626;
+  --accent-error-bg: #fef2f2;
 
   --radius-card: 16px;
   --radius-control: 10px;

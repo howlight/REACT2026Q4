@@ -4,6 +4,7 @@ import { savedLocationsReducer } from './state/savedLocationsReducer';
 import { SearchBar } from './components/search-bar/SearchBar';
 import { WeatherCard } from './components/weather-card/WeatherCard';
 import { SavedLocations } from './components/saved-locations/SavedLocations';
+import { ThrowError } from './components/throw-error/ThrowError';
 
 export function App() {
   const [query, setQuery] = useState('');
@@ -64,6 +65,7 @@ export function App() {
         onRefetch={handleRefetch}
         onRemove={handleRemove}
       />
+      <ThrowError />
     </main>
   );
 }
