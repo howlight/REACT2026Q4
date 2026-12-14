@@ -23,7 +23,7 @@ export function App() {
         units={units}
         onUnitsChange={setUnits}
       />
-      <WeatherCard />
+      <WeatherCard location={null} onRetry={() => {}} onSave={() => {}} />
       <SavedLocations />
     </main>
   );
