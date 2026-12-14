@@ -1,16 +1,108 @@
 import type { Units, SavedLocation } from './types/weather';
-import { useState, useReducer } from 'react';
+import { useState, useReducer, useEffect } from 'react';
 import { savedLocationsReducer } from './state/savedLocationsReducer';
 import { SearchBar } from './components/search-bar/SearchBar';
 import { WeatherCard } from './components/weather-card/WeatherCard';
 import { SavedLocations } from './components/saved-locations/SavedLocations';
 import { ThrowError } from './components/throw-error/ThrowError';
+import { geocode, fetchWeather } from './api/weather';
 
 export function App() {
   const [query, setQuery] = useState('');
   const [units, setUnits] = useState<Units>('metric');
   const [currentResult, setCurrentResult] = useState<SavedLocation | null>(null);
   const [savedLocations, dispatch] = useReducer(savedLocationsReducer, []);
+
+  useEffect(() => {
+    if (!currentResult || currentResult.status !== 'loading') return;
+
+    const target = currentResult;
+    const controller = new AbortController();
+    let cancelled = false;
+
+    async function load() {
+      try {
+        const geo = await geocode(target.name, controller.signal);
+        const weather = await fetchWeather(
+          geo.latitude,
+          geo.longitude,
+          target.units,
+          controller.signal,
+        );
+        if (cancelled) return;
+
+        setCurrentResult((prev) =>
+          prev && prev.id === target.id
+            ? {
+                ...prev,
+                name: geo.name,
+                latitude: geo.latitude,
+                longitude: geo.longitude,
+                status: 'success',
+                weather: { ...weather, fetchedAt: Date.now() },
+              }
+            : prev,
+        );
+      } catch (err) {
+        if (cancelled) return;
+        setCurrentResult((prev) =>
+          prev && prev.id === target.id
+            ? {
+                ...prev,
+                status: 'error',
+                error: err instanceof Error ? err.message : 'Failed to load weather',
+              }
+            : prev,
+        );
+      }
+    }
+
+    void load();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [currentResult]);
+
+  useEffect(() => {
+    const pending = savedLocations.filter((loc) => loc.status === 'loading');
+    if (pending.length === 0) return;
+
+    const controller = new AbortController();
+    let cancelled = false;
+
+    pending.forEach((loc) => {
+      void (async () => {
+        try {
+          const weather = await fetchWeather(
+            loc.latitude,
+            loc.longitude,
+            loc.units,
+            controller.signal,
+          );
+          if (cancelled) return;
+          dispatch({
+            type: 'FETCH_SUCCESS',
+            id: loc.id,
+            weather: { ...weather, fetchedAt: Date.now() },
+          });
+        } catch (err) {
+          if (cancelled) return;
+          dispatch({
+            type: 'FETCH_ERROR',
+            id: loc.id,
+            error: err instanceof Error ? err.message : 'Failed to load weather',
+          });
+        }
+      })();
+    });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [savedLocations]);
 
   function handleSearch() {
     const trimmed = query.trim();
@@ -24,8 +116,6 @@ export function App() {
       units,
       status: 'loading',
     });
-
-    console.log('search', trimmed, units);
   }
 
   function handleSave() {
@@ -34,7 +124,7 @@ export function App() {
 
     dispatch({
       type: 'ADD',
-      location: { ...currentResult, status: 'idle' },
+      location: { ...currentResult, status: 'loading' },
     });
   }
 
@@ -43,7 +133,7 @@ export function App() {
   }
 
   function handleRetry() {
-    console.log('retry', query, units);
+    setCurrentResult((prev) => (prev ? { ...prev, status: 'loading', error: undefined } : prev));
   }
 
   function handleRefetch(id: string) {
@@ -59,7 +149,7 @@ export function App() {
         units={units}
         onUnitsChange={setUnits}
       />
-      <WeatherCard location={null} onSave={handleSave} onRetry={handleRetry} />
+      <WeatherCard location={currentResult} onSave={handleSave} onRetry={handleRetry} />
       <SavedLocations
         locations={savedLocations}
         onRefetch={handleRefetch}

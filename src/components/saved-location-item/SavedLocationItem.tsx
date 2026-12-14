@@ -17,7 +17,7 @@ export function SavedLocationItem({ location, onRefetch, onRemove }: Props) {
         </div>
       </div>
       <div className={styles.right}>
-        {location.status === 'loading' || location.status === 'idle' ? (
+        {location.status === 'loading' ? (
           <span className={styles.status}>
             <span className={styles.spinner} />
           </span>

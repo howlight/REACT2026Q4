@@ -28,8 +28,8 @@ function isForecastResponse(
   );
 }
 
-export async function geocode(city: string): Promise<GeocodingResult> {
-  const res = await fetch(`${GEO_URL}?name=${encodeURIComponent(city)}&count=1`);
+export async function geocode(city: string, signal?: AbortSignal): Promise<GeocodingResult> {
+  const res = await fetch(`${GEO_URL}?name=${encodeURIComponent(city)}&count=1`, { signal });
   if (!res.ok) throw new Error('City not found');
 
   const data: unknown = await res.json();
@@ -47,10 +47,16 @@ export async function geocode(city: string): Promise<GeocodingResult> {
   };
 }
 
-export async function fetchWeather(lat: number, lon: number, units: Units): Promise<WeatherResult> {
+export async function fetchWeather(
+  lat: number,
+  lon: number,
+  units: Units,
+  signal?: AbortSignal,
+): Promise<WeatherResult> {
   const unitParam = units === 'imperial' ? '&temperature_unit=fahrenheit' : '';
   const res = await fetch(
     `${FORECAST_URL}?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code${unitParam}`,
+    { signal },
   );
   if (!res.ok) throw new Error('Weather fetch failed');
 
