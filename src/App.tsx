@@ -6,12 +6,17 @@ import { WeatherCard } from './components/weather-card/WeatherCard';
 import { SavedLocations } from './components/saved-locations/SavedLocations';
 import { ThrowError } from './components/throw-error/ThrowError';
 import { geocode, fetchWeather } from './api/weather';
+import { useLocalStorage } from './hooks/useLocalStorage';
 
 export function App() {
   const [query, setQuery] = useState('');
   const [units, setUnits] = useState<Units>('metric');
   const [currentResult, setCurrentResult] = useState<SavedLocation | null>(null);
-  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, []);
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    'savedLocations',
+    [],
+  );
+  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, storedLocations);
 
   useEffect(() => {
     if (!currentResult || currentResult.status !== 'loading') return;
@@ -103,6 +108,10 @@ export function App() {
       controller.abort();
     };
   }, [savedLocations]);
+
+  useEffect(() => {
+    setStoredLocations(savedLocations);
+  }, [savedLocations, setStoredLocations]);
 
   function handleSearch() {
     const trimmed = query.trim();
