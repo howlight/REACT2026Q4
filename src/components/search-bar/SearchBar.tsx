@@ -1,9 +1,24 @@
+import { type Units } from '../../types/weather';
+import type { SubmitEvent } from 'react';
 import styles from './SearchBar.module.css';
 
-export function SearchBar() {
+type Props = {
+  value: string;
+  units: Units;
+  onChange: (value: string) => void;
+  onSubmit: VoidFunction;
+  onUnitsChange: (units: Units) => void;
+};
+
+export function SearchBar({ value, units, onChange, onSubmit, onUnitsChange }: Props) {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onSubmit();
+  };
+
   return (
     <section className={styles.controlsBar} aria-label="Search and unit controls">
-      <form className={styles.searchForm} autoComplete="off">
+      <form className={styles.searchForm} autoComplete="off" onSubmit={handleSubmit}>
         <div className={styles.inputWrap}>
           <svg
             className={styles.inputIcon}
@@ -19,10 +34,12 @@ export function SearchBar() {
             <line x1="20" y1="20" x2="16.2" y2="16.2" />
           </svg>
           <input
+            className={styles.searchInput}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
             type="text"
             id="search"
             name="search"
-            className={styles.searchInput}
             placeholder="Search city (e.g. San Francisco, Tokyo, Berlin)"
             aria-label="Search city"
           />
@@ -34,11 +51,23 @@ export function SearchBar() {
 
       <div className={styles.unitGroup} role="radiogroup" aria-label="Temperature unit">
         <label className={styles.unitOption}>
-          <input type="radio" name="unit" value="metric" />
+          <input
+            type="radio"
+            name="unit"
+            value="metric"
+            checked={units === 'metric'}
+            onChange={() => onUnitsChange('metric')}
+          />
           <span>Metric (°C)</span>
         </label>
         <label className={styles.unitOption}>
-          <input type="radio" name="unit" value="imperial" />
+          <input
+            type="radio"
+            name="unit"
+            value="imperial"
+            checked={units === 'imperial'}
+            onChange={() => onUnitsChange('imperial')}
+          />
           <span>Imperial (°F)</span>
         </label>
       </div>
