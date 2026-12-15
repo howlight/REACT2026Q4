@@ -1,11 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { App } from './App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the starting heading', () => {
+  it('renders search input and empty saved locations state', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /weather dashboard/iu })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /search city/iu })).toBeInTheDocument();
+    expect(screen.getByText(/no saved locations/iu)).toBeInTheDocument();
   });
 });

@@ -1,0 +1,34 @@
+.fallback {
+  max-width: 920px;
+  margin: 48px auto;
+  padding: 32px;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-card);
+  background: var(--accent-error-bg);
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-error);
+}
+
+.text {
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.btnRetry {
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--accent-error);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}

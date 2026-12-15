@@ -1,0 +1,18 @@
+@import url('./lib/modern-normalize.css');
+@import url('./base/variables.css');
+@import url('./base/settings.css');
+
+.main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (width < 769px) {
+  .main {
+    padding: 48px 20px;
+  }
+}

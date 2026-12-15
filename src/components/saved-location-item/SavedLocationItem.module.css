@@ -1,0 +1,133 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-default);
+  transition: background-color 150ms ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: var(--bg-hover);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.text {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.name {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  letter-spacing: -0.2px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.temp {
+  min-width: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.status {
+  display: inline-flex;
+  justify-content: flex-end;
+  min-width: 44px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.statusError {
+  color: var(--accent-error);
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-default);
+  border-top-color: var(--ink-primary);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-btn-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.iconBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.refetch {
+  color: var(--accent-refetch);
+}
+
+.refetch:hover {
+  background: var(--accent-refetch-bg);
+  border-color: #bfdbfe;
+}
+
+.remove {
+  color: var(--accent-remove);
+}
+
+.remove:hover {
+  background: var(--accent-remove-bg);
+  border-color: #fecaca;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
