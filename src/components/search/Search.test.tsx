@@ -24,15 +24,15 @@ describe('Search', () => {
   test('should render the input field and search button', () => {
     renderSearch();
 
-    expect(screen.getByRole('textbox', { name: /search query/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /search items/i })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /search query/iu })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /search items/iu })).toBeInTheDocument();
   });
 
   test('should display the value from the props', () => {
     const value = 'Rick Sanchez';
     renderSearch({ value });
 
-    const input = screen.getByRole('textbox', { name: /search query/i });
+    const input = screen.getByRole('textbox', { name: /search query/iu });
     expect(input).toHaveValue(value);
   });
 
@@ -41,7 +41,7 @@ describe('Search', () => {
     const { onChange } = renderSearch();
 
     const input = screen.getByRole('textbox', {
-      name: /search query/i,
+      name: /search query/iu,
     });
 
     await user.type(input, 'morty');
@@ -54,7 +54,7 @@ describe('Search', () => {
     const user = userEvent.setup();
     const { onSubmit } = renderSearch({ value: 'rick' });
 
-    const button = screen.getByRole('button', { name: /search items/i });
+    const button = screen.getByRole('button', { name: /search items/iu });
     await user.click(button);
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -64,7 +64,7 @@ describe('Search', () => {
     const user = userEvent.setup();
     const { onSubmit } = renderSearch({ value: 'morty' });
 
-    const input = screen.getByRole('textbox', { name: /search query/i });
+    const input = screen.getByRole('textbox', { name: /search query/iu });
     await user.type(input, '{enter}');
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
