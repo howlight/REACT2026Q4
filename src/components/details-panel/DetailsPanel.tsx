@@ -7,8 +7,8 @@ export function DetailsPanel() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const navigation = useNavigation();
-  const isLoading = navigation.state === 'loading'
-    && navigation.location?.pathname.startsWith('/details/');
+  const isLoading =
+    navigation.state === 'loading' && navigation.location?.pathname.startsWith('/details/');
 
   const handleClose = () => {
     const query = searchParams.toString();
@@ -56,4 +56,4 @@ export function DetailsPanel() {
       )}
     </aside>
   );
-};
+}
