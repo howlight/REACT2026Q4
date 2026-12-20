@@ -2,7 +2,7 @@ import './Search.css';
 import loupeIcon from './assets/loupe.svg';
 import type { ChangeEvent, SubmitEvent } from 'react';
 
-type Props = {
+export type Props = {
   value: string;
   onChange: (value: string) => void;
   onSubmit: VoidFunction;
