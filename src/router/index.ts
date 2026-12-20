@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { catalogLoader } from '~/pages/main/loader';
+import { characterLoader } from '~/components/details-panel/loader';
 
 import { AppLayout } from '~/layouts/app-layout';
 import { DetailsPanel } from '~/components/details-panel';
@@ -15,13 +16,19 @@ export const router = createBrowserRouter([
     ErrorBoundary: RouteErrorBoundary,
     children: [
       {
-        index: true,
+        path: '/',
         Component: MainPage,
         loader: catalogLoader,
-      },
-      {
-        path: 'details/:characterId',
-        Component: DetailsPanel,
+        children: [
+          {
+            index: true,
+          },
+          {
+            path: 'details/:characterId',
+            Component: DetailsPanel,
+            loader: characterLoader,
+          },
+        ],
       },
       {
         path: 'about',
