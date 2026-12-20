@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router';
+import { catalogLoader } from '~/pages/main/loader';
 
 import { AppLayout } from '~/layouts/app-layout';
 import { DetailsPanel } from '~/components/details-panel';
@@ -14,6 +15,7 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: MainPage,
+        loader: catalogLoader,
       },
       {
         path: 'details/:characterId',
