@@ -30,6 +30,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './vitest.setup.ts',
     css: true,
+    mockReset: true,
     // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     coverage: {

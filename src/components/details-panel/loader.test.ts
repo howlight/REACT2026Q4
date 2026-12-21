@@ -1,4 +1,4 @@
-import { describe, expect, test, vi, beforeEach } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 
 import { getCharacterById } from '~/api/rick-morty.api';
 import { mockCharacter } from '~/api/rick-morty.mock';
@@ -13,10 +13,6 @@ const makeArgs = (characterId?: string) =>
   ({ params: { characterId } }) as unknown as Parameters<typeof characterLoader>[0];
 
 describe('characterLoader', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
   test('returns character and null error on success', async () => {
     mockGetCharacterById.mockResolvedValue(mockCharacter);
 
@@ -41,7 +37,7 @@ describe('characterLoader', () => {
   });
 
   test('returns error when params.characterId is undefined', async () => {
-    const result = await characterLoader(makeArgs(undefined));
+    const result = await characterLoader(makeArgs());
 
     expect(result).toEqual({ character: null, error: 'Invalid character id' });
     expect(mockGetCharacterById).not.toHaveBeenCalled();
