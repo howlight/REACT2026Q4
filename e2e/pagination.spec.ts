@@ -15,14 +15,14 @@ test.describe('Pagination', () => {
 
     await page.getByRole('button', { name: 'Next' }).click();
 
-    await expect(page).toHaveURL(/[?&]page=2/);
+    await expect(page).toHaveURL(/[?&]page=2/u);
     await expect(page.getByRole('heading', { name: 'Summer Smith' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Rick Sanchez' })).not.toBeVisible();
     await expect(page.getByText('Page 2 of 2')).toBeVisible();
 
     await page.getByRole('button', { name: 'Prev' }).click();
 
-    await expect(page).toHaveURL(/[?&]page=1/);
+    await expect(page).toHaveURL(/[?&]page=1/u);
     await expect(page.getByRole('heading', { name: 'Rick Sanchez' })).toBeVisible();
   });
 
