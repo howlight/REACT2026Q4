@@ -15,15 +15,22 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { resolve } from 'path';
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '~': resolve(import.meta.dirname, './src'),
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: './vitest.setup.ts',
     css: true,
+    mockReset: true,
     // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     coverage: {
