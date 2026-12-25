@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+
 import { App } from './App';
 
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
