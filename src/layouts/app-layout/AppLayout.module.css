@@ -1,0 +1,9 @@
+.container {
+  display: flex;
+  flex-direction: column;
+
+  max-width: 1200px;
+  min-height: calc(100vh - 61px);
+  margin: 0 auto;
+  padding: 30px 15px;
+}
