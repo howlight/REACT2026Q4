@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router';
 
+import { ThemeToggle } from '../theme-toggle/ThemeToggle';
 import logo from './assets/img/sprout.svg';
 
 import styles from './Header.module.css';
@@ -29,7 +30,9 @@ export const Header = () => (
           About
         </NavLink>
       </nav>
-      <div className={styles.actions}></div>
+      <div className={styles.actions}>
+        <ThemeToggle />
+      </div>
     </div>
   </header>
 );
