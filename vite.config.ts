@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 /*
@@ -14,7 +15,6 @@ import { resolve } from 'node:path';
  * Integrity is checked by scripts/verify-harness.mjs (pre-commit, pre-push, CI).
  * ===================== /AI-COACH-RULES =====================
  */
-/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
