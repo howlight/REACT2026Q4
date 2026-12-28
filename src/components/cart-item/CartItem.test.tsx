@@ -10,7 +10,7 @@ import { CartItem } from './CartItem';
 
 import type { CartItemData, Product } from '~/types';
 
-const product: Product = { id: 1, title: 'A', price: 2, category: 'f', image: '' };
+const product: Product = { id: 1, title: 'A', price: 2, category: 'f', image: '/avocado.jpg' };
 const item: CartItemData = { product, quantity: 2 };
 
 const makeStore = () => {
