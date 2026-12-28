@@ -32,6 +32,22 @@ store
 
 **Why cart is in the store:** The cart updates frequently (on every "Add" click), is needed across multiple parts of the app, and it's crucial that only the affected components re-render. A store with selectors provides exactly that — `selectItemQuantity(id)` prevents unrelated product cards from re-rendering. Using Context for the cart would be a poor choice, as any quantity update would re-render all subscribed components.
 
+## E2E scope & structure (Playwright)
+
+**What we cover.** Four scenarios from the task:
+
+1. **Add to cart** — clicking `Add to cart` → badge and flyout show the product, count, and total.
+2. **Change quantity** — `−/+` in the cart change the quantity; `−` at 1 removes the product.
+3. **Cart persists across navigation** — added a product → went to `/about` → came back → cart is still there (plus separately — after reload, via `localStorage`).
+4. **Theme toggle** — light/dark changes `data-theme`, and the theme persists after reload.
+
+**How the specs are organized.** `e2e/` is split by meaning, not by components:
+
+- `cart.spec.ts` — add / quantity / remove
+- `persistence.spec.ts` — navigation + reload
+- `theme.spec.ts` — theme
+- `helpers.ts` — shared helpers and locators
+
 ---
 
 # Decision log — Mini-shop (Task 3) RU
@@ -67,3 +83,19 @@ store
 **Почему тема в Context:** тема меняется редко (клик раз в сессию), нужна везде, и ререндер всего дерева при переключении не проблема. Context не умеет в точечную подписку (через селекторы): любой компонент-потребитель ререндерится при любом изменении значения. Для темы (light/dark) это нормально.
 
 **Почему корзина в store:** корзина меняется часто (каждый клик Add), нужна в разных местах, и важно, чтобы ререндерились только затронутые компоненты. Store с селекторами даёт именно это - `selectItemQuantity(id)` не ререндерит чужие карточки. Context для корзины был бы плохим выбором: любое изменение количества ререндерило бы все подписанные компоненты.
+
+## E2E scope & structure (Playwright)
+
+**Что покрываем.** Четыре сценария из ТЗ:
+
+1. **Add to cart** - клик `Add to cart` → badge и flyout показывают товар, count и total.
+2. **Change quantity** - `−/+` в корзине меняют количество; `−` при 1 удаляет товар.
+3. **Cart persists across navigation** - добавили товар → ушли на `/about` → вернулись → корзина на месте (плюс отдельно - после reload, через `localStorage`).
+4. **Theme toggle** - light/dark меняет `data-theme`, после reload тема сохраняется.
+
+**Как организованы спеки.** `e2e/` разбит по смыслу, а не по компонентам:
+
+- `cart.spec.ts` - add / quantity / remove
+- `persistence.spec.ts` - навигация + reload
+- `theme.spec.ts` - тема
+- `helpers.ts` - общие хелперы и локаторы
