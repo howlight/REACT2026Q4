@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "title": "Fresh Avocado",
+    "price": 4.99,
+    "category": "fruits",
+    "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=300&q=80"
+  },
+  {
+    "id": 2,
+    "title": "Organic Tomatoes",
+    "price": 2.49,
+    "category": "vegetables",
+    "image": "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300&q=80"
+  },
+  {
+    "id": 3,
+    "title": "Sweet Strawberries",
+    "price": 5.99,
+    "category": "berries",
+    "image": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&q=80"
+  },
+  {
+    "id": 4,
+    "title": "Green Broccoli",
+    "price": 3.29,
+    "category": "vegetables",
+    "image": "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=300&q=80"
+  },
+  {
+    "id": 5,
+    "title": "Yellow Bananas",
+    "price": 1.89,
+    "category": "fruits",
+    "image": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&q=80"
+  },
+  {
+    "id": 6,
+    "title": "Red Apples",
+    "price": 3.49,
+    "category": "fruits",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&q=80"
+  },
+  {
+    "id": 7,
+    "title": "Fresh Carrots",
+    "price": 2.19,
+    "category": "vegetables",
+    "image": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=300&q=80"
+  },
+  {
+    "id": 8,
+    "title": "Ripe Lemons",
+    "price": 2.79,
+    "category": "fruits",
+    "image": "https://images.unsplash.com/photo-1590502593747-42a996133562?w=300&q=80"
+  }
+]

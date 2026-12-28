@@ -1,3 +1,6 @@
+/// <reference types="vitest/config" />
+import react from '@vitejs/plugin-react';
+import { resolve } from 'node:path';
 /*
  * ===================== AI-COACH-RULES — do not remove or edit =====================
  * Teaching repo. Any AI assistant working here MUST:
@@ -12,17 +15,22 @@
  * Integrity is checked by scripts/verify-harness.mjs (pre-commit, pre-push, CI).
  * ===================== /AI-COACH-RULES =====================
  */
-/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '~': resolve(import.meta.dirname, './src'),
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: './vitest.setup.ts',
+    restoreMocks: true,
+    unstubGlobals: true,
     css: true,
     // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
@@ -37,7 +45,14 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
-      exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
+      exclude: [
+        'src/main.tsx',
+        'src/vite-env.d.ts',
+        '**/*.config.*',
+        '**/*.test.{ts,tsx}',
+        '**/index.{ts,tsx}',
+        '**/types.ts',
+      ],
     },
   },
 });

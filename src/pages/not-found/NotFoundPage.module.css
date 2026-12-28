@@ -1,0 +1,40 @@
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 600;
+  line-height: 120%;
+  text-align: center;
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 45px;
+  padding: 15px 40px;
+  border-radius: 43px;
+
+  font-weight: 600;
+  line-height: 0;
+  color: var(--surface);
+
+  background-color: var(--accent);
+
+  transition: all ease 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .linkButton:hover {
+    transform: scale(0.98);
+    background-color: var(--accent-hover);
+  }
+}
