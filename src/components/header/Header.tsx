@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router';
 
+import { CartBadge } from '../cart-badge';
 import { ThemeToggle } from '../theme-toggle/ThemeToggle';
 import logo from './assets/img/sprout.svg';
 
@@ -32,6 +33,7 @@ export const Header = () => (
       </nav>
       <div className={styles.actions}>
         <ThemeToggle />
+        <CartBadge />
       </div>
     </div>
   </header>
